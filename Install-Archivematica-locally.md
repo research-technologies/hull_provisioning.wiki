@@ -442,6 +442,347 @@ Reference: https://github.com/artefactual/deploy-pub/tree/master/playbooks/archi
     # Exit from ssh
     exit
     ```
+    I commented out clamav from roles in singlenode.yml and re-ran vagrant
+    ```
+    $ vagrant reload --provision 
+    ==> am-local: Attempting graceful shutdown of VM...
+    ==> am-local: Checking if box 'ubuntu/trusty64' is up to date...
+    ==> am-local: Clearing any previously set forwarded ports...
+    ==> am-local: Clearing any previously set network interfaces...
+    ==> am-local: Preparing network interfaces based on configuration...
+        am-local: Adapter 1: nat
+        am-local: Adapter 2: hostonly
+    ==> am-local: Forwarding ports...
+        am-local: 22 (guest) => 2222 (host) (adapter 1)
+    ==> am-local: Running 'pre-boot' VM customizations...
+    ==> am-local: Booting VM...
+    ==> am-local: Waiting for machine to boot. This may take a few minutes...
+        am-local: SSH address: 127.0.0.1:2222
+        am-local: SSH username: vagrant
+        am-local: SSH auth method: private key
+    ==> am-local: Machine booted and ready!
+    ==> am-local: Checking for guest additions in VM...
+        am-local: The guest additions on this VM do not match the installed version of
+        am-local: VirtualBox! In most cases this is fine, but in rare cases it can
+        am-local: prevent things such as shared folders from working properly. If you see
+        am-local: shared folder errors, please make sure the guest additions within the
+        am-local: virtual machine match the version of VirtualBox you have installed on
+        am-local: your host and reload your VM.
+        am-local: 
+        am-local: Guest Additions Version: 4.3.36
+        am-local: VirtualBox Version: 5.0
+    ==> am-local: Setting hostname...
+    ==> am-local: Configuring and enabling network interfaces...
+    ==> am-local: Mounting shared folders...
+        am-local: /vagrant => /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica
+    ==> am-local: Running provisioner: ansible...
+        am-local: Running ansible-playbook...
+
+    PLAY [am-local] ****************************************************************
+
+    TASK [setup] *******************************************************************
+    ok: [am-local]
+
+    TASK [include_vars] ************************************************************
+    ok: [am-local]
+
+    TASK [Install packages for development convenience] ****************************
+    ok: [am-local] => (item=[u'fish'])
+
+    TASK [artefactual.elasticsearch : Install python-software-properties] **********
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : Update repositories] *************************
+
+    TASK [artefactual.elasticsearch : Install dependencies] ************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : Install dependencies] ************************
+
+    TASK [artefactual.elasticsearch : Configuring user and group] ******************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : user] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : command] *************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Download Elasticsearch deb] ******************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : Uninstalling previous version if applicable] *
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : Install Elasticsearch deb] *******************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : Configuring directories] *********************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Configuring open file limits] ****************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : Configuring Elasticsearch Node] **************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : template] ************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : Ensure Elasticsearch is started on boot] *****
+    ok: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/install.yml for am-local
+
+    TASK [artefactual.percona : Obtaining percona public key] **********************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Adding percona repository] *************************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Adding percona repository (use wily packages as xenial package N/A yet)] ***
+    skipping: [am-local]
+
+    TASK [artefactual.percona : Update apt cache] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Install percona database server] *******************
+    ok: [am-local] => (item=[u'percona-server-server-5.5', u'percona-server-client-5.5', u'percona-toolkit', u'percona-xtrabackup', u'python-mysqldb'])
+
+    TASK [artefactual.percona : Adjust permissions of datadir] *********************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Ensure that percona is running] ********************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Ensure that percona is enabled] ********************
+    ok: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/configure.yml for am-local
+
+    TASK [artefactual.percona : Update the my.cnf] *********************************
+    ok: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/secure.yml for am-local
+
+    TASK [artefactual.percona : Set the root password] *****************************
+    ok: [am-local] => (item=am-local)
+    ok: [am-local] => (item=127.0.0.1)
+    ok: [am-local] => (item=::1)
+    ok: [am-local] => (item=localhost)
+
+    TASK [artefactual.percona : Set the root password] *****************************
+    skipping: [am-local] => (item=127.0.0.1) 
+    skipping: [am-local] => (item=::1) 
+    skipping: [am-local] => (item=localhost) 
+
+    TASK [artefactual.percona : Copy .my.cnf file into the root home folder] *******
+    ok: [am-local]
+
+    TASK [artefactual.percona : Ensure anonymous users are not in the database] ****
+    ok: [am-local] => (item=am-local)
+    ok: [am-local] => (item=localhost)
+
+    TASK [artefactual.percona : Remove the test database] **************************
+    ok: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/databases.yml for am-local
+
+    TASK [artefactual.percona : Make sure the MySQL databases are present] *********
+    ok: [am-local] => (item={u'collation': u'utf8_general_ci', u'name': u'MCP', u'encoding': u'utf8'})
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/users.yml for am-local
+
+    TASK [artefactual.percona : Make sure the MySQL users are present] *************
+    ok: [am-local] => (item={u'host': u'localhost', u'pass': u'demo', u'name': u'archivematica', u'priv': u'MCP.*:ALL,GRANT'})
+
+    TASK [artefactual.gearman : Install gearman packages] **************************
+    ok: [am-local] => (item=[u'gearman-job-server', u'gearman-tools'])
+
+    TASK [artefactual.gearman : Populate gearman defaults] *************************
+    ok: [am-local]
+
+    TASK [artefactual.gearman : Install upstart service] ***************************
+    ok: [am-local]
+
+    TASK [artefactual.gearman : Ensure that gearman is enabled and running] ********
+    ok: [am-local]
+
+    TASK [geerlingguy.nodejs : include] ********************************************
+    skipping: [am-local]
+
+    TASK [geerlingguy.nodejs : include] ********************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/geerlingguy.nodejs/tasks/setup-Debian.yml for am-local
+
+    TASK [geerlingguy.nodejs : Ensure apt-transport-https is installed.] ***********
+    ok: [am-local]
+
+    TASK [geerlingguy.nodejs : Add Nodesource apt key.] ****************************
+    ok: [am-local]
+
+    TASK [geerlingguy.nodejs : Add NodeSource repositories for Node.js.] ***********
+    ok: [am-local] => (item=deb https://deb.nodesource.com/node_8.x trusty main)
+    ok: [am-local] => (item=deb-src https://deb.nodesource.com/node_8.x trusty main)
+
+    TASK [geerlingguy.nodejs : Update apt cache if repo was added.] ****************
+    skipping: [am-local]
+
+    TASK [geerlingguy.nodejs : Ensure Node.js and npm are installed.] **************
+    ok: [am-local]
+
+    TASK [geerlingguy.nodejs : Define nodejs_install_npm_user] *********************
+    ok: [am-local]
+
+    TASK [geerlingguy.nodejs : Create npm global directory] ************************
+    ok: [am-local]
+
+    TASK [geerlingguy.nodejs : Add npm_config_prefix bin directory to global $PATH.] ***
+    ok: [am-local]
+
+    TASK [geerlingguy.nodejs : Ensure npm global packages are installed.] **********
+
+    TASK [geerlingguy.nodejs : Install packages defined in a given package.json.] **
+    skipping: [am-local]
+
+    TASK [artefactual.archivematica-src : Load OS-specific vars] *******************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : Set fact: type of environment] ***********
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : Install necessary packages required by this role] ***
+    ok: [am-local] => (item=[u'python-pycurl', u'git', u'python-mysqldb'])
+
+    TASK [artefactual.archivematica-src : Include common.yml common tasks for all components] ***
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.archivematica-src/tasks/common.yml for am-local
+
+    TASK [artefactual.archivematica-src : Ensure pip is not installed from packages] ***
+    ok: [am-local] => (item=[u'python-pip', u'python2-pip'])
+
+    TASK [artefactual.archivematica-src : Download get-pip.py] *********************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : Install pip with get-pip.py] *************
+    changed: [am-local]
+
+    TASK [artefactual.archivematica-src : Install virtualenv with pip] *************
+    ok: [am-local] => (item=virtualenv)
+
+    TASK [artefactual.archivematica-src : Create user archivematica] ***************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : Add archivematica user permissions in visudo file] ***
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : Expand archivematica_src_dir] ************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : Create archivematica_src_dir] ************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : set_fact] ********************************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : set_fact] ********************************
+    skipping: [am-local]
+
+    TASK [artefactual.archivematica-src : include] *********************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.archivematica-src/tasks/ss-main.yml for am-local
+
+    TASK [artefactual.archivematica-src : Checkout archivematica-storage-service code] ***
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : Ensure the source code is readable by all] ***
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : include ss-osdeps.yml] *******************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.archivematica-src/tasks/ss-osdeps.yml for am-local
+
+    TASK [artefactual.archivematica-src : set_fact] ********************************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : create temp directory in local machine to store osdeps files] ***
+    changed: [am-local -> 127.0.0.1]
+
+    TASK [artefactual.archivematica-src : stat for osdeps file] ********************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : set_fact osdeps] *************************
+    ok: [am-local]
+
+    TASK [artefactual.archivematica-src : fetch dependencies files from source code repository to local machine] ***
+    changed: [am-local]
+
+    TASK [artefactual.archivematica-src : include variables from retrieved dependencies files in namespace storage_service] ***
+    An exception occurred during task execution. To see the full traceback, use -vvv. The error was: AttributeError: 'NoneType' object has no attribute 'startswith'
+    fatal: [am-local]: FAILED! => {"failed": true, "msg": "Unexpected failure during module execution.", "stdout": ""}
+        to retry, use: --limit @./singlenode.retry
+
+    PLAY RECAP *********************************************************************
+    am-local                   : ok=78   changed=7    unreachable=0    failed=1   
+
+    Ansible failed to complete successfully. Any error output should be
+    visible above. Please fix these errors and try again.
+    ```
 
 5. SSH into vagrant machine
 ```
