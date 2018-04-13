@@ -136,7 +136,310 @@ Reference: https://github.com/artefactual/deploy-pub/tree/master/playbooks/archi
     
     PLAY RECAP *********************************************************************
     ```
-    
+    Deleted the ssh config for 127.0.0.1 from my ~/.ssh/config file    
+    Deleted the .vagrant file in ~/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica    
+    Retried creation and setup of VM
+    ```
+    $ vagrant up
+    ```
+    Got the following output
+    ```
+    Bringing machine 'am-local' up with 'virtualbox' provider...
+    ==> am-local: Importing base box 'ubuntu/trusty64'...
+    ==> am-local: Matching MAC address for NAT networking...
+    ==> am-local: Checking if box 'ubuntu/trusty64' is up to date...
+    ==> am-local: Setting the name of the VM: archivematica_am-local_1523600760264_9140
+    ==> am-local: Clearing any previously set forwarded ports...
+    ==> am-local: Clearing any previously set network interfaces...
+    ==> am-local: Preparing network interfaces based on configuration...
+        am-local: Adapter 1: nat
+        am-local: Adapter 2: hostonly
+    ==> am-local: Forwarding ports...
+        am-local: 22 (guest) => 2222 (host) (adapter 1)
+    ==> am-local: Running 'pre-boot' VM customizations...
+    ==> am-local: Booting VM...
+    ==> am-local: Waiting for machine to boot. This may take a few minutes...
+        am-local: SSH address: 127.0.0.1:2222
+        am-local: SSH username: vagrant
+        am-local: SSH auth method: private key
+        am-local: 
+        am-local: Vagrant insecure key detected. Vagrant will automatically replace
+        am-local: this with a newly generated keypair for better security.
+        am-local: 
+        am-local: Inserting generated public key within guest...
+        am-local: Removing insecure key from the guest if it's present...
+        am-local: Key inserted! Disconnecting and reconnecting using new SSH key...
+    ==> am-local: Machine booted and ready!
+    ==> am-local: Checking for guest additions in VM...
+        am-local: The guest additions on this VM do not match the installed version of
+        am-local: VirtualBox! In most cases this is fine, but in rare cases it can
+        am-local: prevent things such as shared folders from working properly. If you see
+        am-local: shared folder errors, please make sure the guest additions within the
+        am-local: virtual machine match the version of VirtualBox you have installed on
+        am-local: your host and reload your VM.
+        am-local: 
+        am-local: Guest Additions Version: 4.3.36
+        am-local: VirtualBox Version: 5.0
+    ==> am-local: Setting hostname...
+    ==> am-local: Configuring and enabling network interfaces...
+    ==> am-local: Mounting shared folders...
+        am-local: /vagrant => /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica
+    ==> am-local: Running provisioner: ansible...
+        am-local: Running ansible-playbook...
+
+    PLAY [am-local] ****************************************************************
+
+    TASK [setup] *******************************************************************
+    ok: [am-local]
+
+    TASK [include_vars] ************************************************************
+    ok: [am-local]
+
+    TASK [Install packages for development convenience] ****************************
+    changed: [am-local] => (item=[u'fish'])
+
+    TASK [artefactual.elasticsearch : Install python-software-properties] **********
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Update repositories] *************************
+
+    TASK [artefactual.elasticsearch : Install dependencies] ************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Install dependencies] ************************
+
+    TASK [artefactual.elasticsearch : Configuring user and group] ******************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : user] ****************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : command] *************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Download Elasticsearch deb] ******************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Uninstalling previous version if applicable] *
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : Install Elasticsearch deb] *******************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Configuring directories] *********************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    ok: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : file] ****************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Configuring open file limits] ****************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : lineinfile] **********************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : include] *************************************
+    skipping: [am-local]
+
+    TASK [artefactual.elasticsearch : Configuring Elasticsearch Node] **************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : template] ************************************
+    changed: [am-local]
+
+    TASK [artefactual.elasticsearch : Ensure Elasticsearch is started on boot] *****
+    changed: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/install.yml for am-local
+
+    TASK [artefactual.percona : Obtaining percona public key] **********************
+    changed: [am-local]
+
+    TASK [artefactual.percona : Adding percona repository] *************************
+    changed: [am-local]
+
+    TASK [artefactual.percona : Adding percona repository (use wily packages as xenial package N/A yet)] ***
+    skipping: [am-local]
+
+    TASK [artefactual.percona : Update apt cache] **********************************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Install percona database server] *******************
+    changed: [am-local] => (item=[u'percona-server-server-5.5', u'percona-server-client-5.5', u'percona-toolkit', u'percona-xtrabackup', u'python-mysqldb'])
+
+    TASK [artefactual.percona : Adjust permissions of datadir] *********************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Ensure that percona is running] ********************
+    ok: [am-local]
+
+    TASK [artefactual.percona : Ensure that percona is enabled] ********************
+    ok: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/configure.yml for am-local
+
+    TASK [artefactual.percona : Update the my.cnf] *********************************
+    changed: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/secure.yml for am-local
+
+    TASK [artefactual.percona : Set the root password] *****************************
+    changed: [am-local] => (item=am-local)
+    changed: [am-local] => (item=127.0.0.1)
+    changed: [am-local] => (item=::1)
+    changed: [am-local] => (item=localhost)
+
+    TASK [artefactual.percona : Set the root password] *****************************
+    skipping: [am-local] => (item=127.0.0.1) 
+    skipping: [am-local] => (item=::1) 
+    skipping: [am-local] => (item=localhost) 
+
+    TASK [artefactual.percona : Copy .my.cnf file into the root home folder] *******
+    changed: [am-local]
+
+    TASK [artefactual.percona : Ensure anonymous users are not in the database] ****
+    changed: [am-local] => (item=am-local)
+    changed: [am-local] => (item=localhost)
+
+    TASK [artefactual.percona : Remove the test database] **************************
+    changed: [am-local]
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/databases.yml for am-local
+
+    TASK [artefactual.percona : Make sure the MySQL databases are present] *********
+    changed: [am-local] => (item={u'collation': u'utf8_general_ci', u'name': u'MCP', u'encoding': u'utf8'})
+
+    TASK [artefactual.percona : include] *******************************************
+    included: /home/anusha/Documents/src/REFERENCE/deploy-pub/playbooks/archivematica/roles/artefactual.percona/tasks/users.yml for am-local
+
+    TASK [artefactual.percona : Make sure the MySQL users are present] *************
+    changed: [am-local] => (item={u'host': u'localhost', u'pass': u'demo', u'name': u'archivematica', u'priv': u'MCP.*:ALL,GRANT'})
+
+    TASK [artefactual.gearman : Install gearman packages] **************************
+    changed: [am-local] => (item=[u'gearman-job-server', u'gearman-tools'])
+
+    TASK [artefactual.gearman : Populate gearman defaults] *************************
+    changed: [am-local]
+
+    TASK [artefactual.gearman : Install upstart service] ***************************
+    changed: [am-local]
+
+    TASK [artefactual.gearman : Ensure that gearman is enabled and running] ********
+    ok: [am-local]
+
+    RUNNING HANDLER [artefactual.elasticsearch : Restart Elasticsearch] ************
+    changed: [am-local]
+
+    RUNNING HANDLER [artefactual.percona : Restart percona] ************************
+    changed: [am-local]
+
+    RUNNING HANDLER [artefactual.gearman : Restart gearman] ************************
+    changed: [am-local]
+
+    TASK [artefactual.clamav : Install packages required by role (Ubuntu)] *********
+    changed: [am-local] => (item=[u'git'])
+
+    TASK [artefactual.clamav : Install clamav packages (Ubuntu)] *******************
+    changed: [am-local] => (item=[u'clamav', u'clamav-daemon'])
+
+    TASK [artefactual.clamav : Configure clamav MaxFileSize] ***********************
+    fatal: [am-local]: FAILED! => {"changed": false, "failed": true, "msg": "unsupported parameter for module: path"}
+      to retry, use: --limit @./singlenode.retry
+
+    PLAY RECAP *********************************************************************
+    am-local                   : ok=57   changed=41   unreachable=0    failed=1   
+
+    Vagrant can't use the requested machine because it is locked! This
+    means that another Vagrant process is currently reading or modifying
+    the machine. Please wait for that Vagrant process to end and try
+    again. Details about the machine are shown below:
+
+    Name: am-local
+    Provider: virtualbox
+    ```
+    Ran the clam-av tasks manually 
+        From https://github.com/artefactual-labs/ansible-clamav/blob/master/tasks/ubuntu.yml and https://github.com/artefactual-labs/ansible-clamav/blob/master/tasks/download-sigs.yml
+    ```
+    vagrant ssh
+    ls -l /etc/clamav/clamd.conf
+    cat /etc/clamav/clamd.conf
+    # Need to moidfy values for MaxFileSize, StreamMaxLength and MaxScanSize with values in 
+    # https://github.com/artefactual-labs/ansible-clamav/blob/master/defaults/main.yml
+    sudo vim /etc/clamav/clamd.conf
+    # chnage the values and save file
+
+    # Check the following files exist in /var/lib/clamav/
+    #     /var/lib/clamav/bytecode.cvd or /var/lib/clamav/bytecode.cld
+    #     /var/lib/clamav/daily.cvd or /var/lib/clamav/daily.cld
+    #     /var/lib/clamav/main.cvd or /var/lib/clamav/main.cld
+
+    # If any one of the three files don't exist, clone the artefactual clamav files
+    # https://github.com/artefactual-labs/clamav-files.git
+    cd /tmp
+    git clone https://github.com/artefactual-labs/clamav-files.git
+    sudo cp /tmp/clamav-files/bytecode.cvd /var/lib/clamav/
+    sudo cp /tmp/clamav-files/daily.cvd /var/lib/clamav/
+    sudo cp /tmp/clamav-files/main.cvd /var/lib/clamav/
+
+    # Check the ownership of the files in /var/lib/clamav. 
+    # They should be owned by owner: clamav and group: clamav
+    ls -l /var/lib/clamav/
+    # if not chown -R clamav:clamav /var/lib/clamav
+
+    # Start the clamav deamon
+    sudo /etc/init.d/clamav-daemon status
+    sudo /etc/init.d/clamav-daemon start
+    ```
+
 5. SSH into vagrant machine
 ```
 $ vagrant ssh
