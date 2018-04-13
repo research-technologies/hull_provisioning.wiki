@@ -438,6 +438,9 @@ Reference: https://github.com/artefactual/deploy-pub/tree/master/playbooks/archi
     # Start the clamav deamon
     sudo /etc/init.d/clamav-daemon status
     sudo /etc/init.d/clamav-daemon start
+
+    # Exit from ssh
+    exit
     ```
 
 5. SSH into vagrant machine
