@@ -68,6 +68,10 @@ Reconfigure archivematica dashboard
 ```
 sudo dpkg-reconfigure archivematica-dashboard
 ```
+Start the MCP server
+```
+sudo service archivematica-mcp-server start
+```
 
 Restart Nginx
 ```
