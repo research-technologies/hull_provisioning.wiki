@@ -1,5 +1,8 @@
 Reference: https://www.archivematica.org/en/docs/archivematica-1.6/admin-manual/installation/installation/#install-pkg-ubuntu
 
+Provisioned a new Ubuntu 16.04 ec2 instance in AWS
+
+## Install Packages
 ```
     1  sudo wget -O - https://packages.archivematica.org/1.6.x/key.asc | sudo apt-key add -
     2  sudo sh -c 'echo "deb [arch=amd64] http://packages.archivematica.org/1.6.x/ubuntu xenial main" >> /etc/apt/sources.list'
@@ -37,4 +40,36 @@ Reference: https://www.archivematica.org/en/docs/archivematica-1.6/admin-manual/
    34  sudo ufw status
    35  history >> installation.txt
 ~                                    
+```
+## Open ports
+Opened inbound ports 80 and 8000 for the ec2 instance
+## Test
+ * The storage service can be access at http://ip_address:8000. 
+    * The login details for the default user is test & test
+ * The dashboard can be accessed at http://ip_address
+
+## Set password for MySQL user _archivematica_ and reconfigure the dashboard
+There was an internal server error when accessing the dashboard
+```MySQL ERROR 1045 (28000): Access denied for user 'archivematica'@'localhost' (using password: YES)```
+ 
+Looks like the password supplied during installation for the user archivematica was not being used
+
+Login as user archivematica using the mysql CLI and test the password supplied is correct
+```
+mysql -h localhost -u archivematica -p
+```
+If you are able to login to MySQL, change the password in the config files in /etc/archivematica/archivematicaCommon/dbsettings ([reference](https://www.archivematica.org/en/docs/archivematica-1.6/admin-manual/maintenance/security/#mysql))
+```
+sudo vim /etc/archivematica/archivematicaCommon/dbsettings
+# change the line password=demo, save the file and exit
+```
+
+Reconfigure archivematica dashboard
+```
+sudo dpkg-reconfigure archivematica-dashboard
+```
+
+Restart Nginx
+```
+sudo service nginx restart
 ```
