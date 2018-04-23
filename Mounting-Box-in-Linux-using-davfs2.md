@@ -2,7 +2,7 @@ Instructions to Install and configure davfs2 on Ubuntu for box
 
 Ref: https://uisapp2.iu.edu/confluence-prd/display/SOICKB/Using+Box+under+Linux    
  > Section Mounting Box (davfs2)    
- > Note: Page printed to [usingBoxUnderLinux-mountWithDavfs.pdf](file:///home/anusha/Documents/projects/Hull-Archivematica/usingBoxUnderLinux-mountWithDavfs.pdf)
+ > page printed to [usingBoxUnderLinux-mountWithDavfs.pdf](https://github.com/leaf-research-technologies/hull_provisioning/files/1937677/usingBoxUnderLinux-mountWithDavfs.pdf)
 
 Install davfs2
 ```
@@ -42,8 +42,9 @@ Add just one line to the file of the format
 ```
 https://dav.box.com/dav box_user_email box_password
 ```
-Note: For the box_password, do not use the sso password of the account, but create an external password.     
-See https://kb.iu.edu/d/bccp for instructions (page printed to CreateExternalPassword.pdf)
+Note: For the box_password, do not use the sso password of the account, but create an external password.   
+Ref: https://kb.iu.edu/d/bccp for instructions
+ > Page printed to [CreateExternalPassword.pdf](https://github.com/leaf-research-technologies/hull_provisioning/files/1937680/CreateExternalPassword.pdf)
 
 Set the permissions on the secrets folder
 ```
