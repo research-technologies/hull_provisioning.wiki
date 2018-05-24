@@ -1,13 +1,12 @@
 ## Provisioning an Amazon Elastic File System (EFS) with an EC2 instance
 
 ### Reference
- * [https://docs.aws.amazon.com/efs/latest/ug/getting-started.html](https://docs.aws.amazon.com/efs/latest/ug/getting-started.html)
- * [https://aws.amazon.com/efs/faq/#filesync](https://aws.amazon.com/efs/faq/#filesync)
- * [https://docs.aws.amazon.com/efs/latest/ug/using-amazon-efs-utils.html](https://docs.aws.amazon.com/efs/latest/ug/using-amazon-efs-utils.html)
- * [https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2)    
- * [https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html](https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html)    
- * [https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html)
-
+ * https://docs.aws.amazon.com/efs/latest/ug/getting-started.html    
+ * https://aws.amazon.com/efs/faq/#filesync    
+ * https://docs.aws.amazon.com/efs/latest/ug/using-amazon-efs-utils.html    
+ * https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2    
+ * https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html    
+ * https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html
 
 ### Steps
  1. [Create an EC2 instance](https://docs.aws.amazon.com/efs/latest/ug/gs-step-one-create-ec2-resources.html)
@@ -38,3 +37,10 @@
     sudo chown -R ubuntu:ubuntu /mnt/efs
     sudo mount -t efs fs-8506984c:/ /mnt/efs/
     ```
+
+## To unmount EFS
+### Reference
+ * https://docs.aws.amazon.com/efs/latest/ug/gs-step-four-cleanup.html
+```
+$ sudo umount /mnt/efs
+```
