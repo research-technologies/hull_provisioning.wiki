@@ -36,7 +36,8 @@
 6. Mount the EFS filesystem    
     Reference:    
     [https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2)    
-    [https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html](https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html)
+    [https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html](https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html)    
+    [https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html)    
     ```
     sudo mkdir /mnt/efs
     sudo chown -R ubuntu:ubuntu /mnt/efs
