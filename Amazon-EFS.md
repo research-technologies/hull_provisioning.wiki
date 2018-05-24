@@ -3,6 +3,11 @@
 ### Reference
  * [https://docs.aws.amazon.com/efs/latest/ug/getting-started.html](https://docs.aws.amazon.com/efs/latest/ug/getting-started.html)
  * [https://aws.amazon.com/efs/faq/#filesync](https://aws.amazon.com/efs/faq/#filesync)
+ * [https://docs.aws.amazon.com/efs/latest/ug/using-amazon-efs-utils.html](https://docs.aws.amazon.com/efs/latest/ug/using-amazon-efs-utils.html)
+ * [https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2)    
+ * [https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html](https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html)    
+ * [https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html)
+
 
 ### Steps
  1. [Create an EC2 instance](https://docs.aws.amazon.com/efs/latest/ug/gs-step-one-create-ec2-resources.html)
@@ -16,7 +21,6 @@
     > EFS security groups: All the mount targets belong to the security group _sg-6567441f - default_
 
 4. Install the amazon-efs-utils package, which has the Amazon EFS mount helper    
-    Reference: [https://docs.aws.amazon.com/efs/latest/ug/using-amazon-efs-utils.html](https://docs.aws.amazon.com/efs/latest/ug/using-amazon-efs-utils.html)
     ```
     cd ~
     git clone https://github.com/aws/efs-utils
@@ -28,11 +32,7 @@
     ls -l build # Ensure deb package is available
     sudo apt-get -y install ./build/amazon-efs-utils*deb
     ```
-5. Mount the EFS filesystem    
-    Reference:    
-    [https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2)    
-    [https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html](https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html)    
-    [https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html)    
+5. Mount the EFS filesystem       
     ```
     sudo mkdir /mnt/efs
     sudo chown -R ubuntu:ubuntu /mnt/efs
