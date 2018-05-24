@@ -35,5 +35,7 @@
     ```
     ```
 6. **ToDo** Mount the EFS filesystem    
-    Reference: [https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html](https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html)
+    Reference:    
+    [https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2)    
+    [https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html](https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html)
     
