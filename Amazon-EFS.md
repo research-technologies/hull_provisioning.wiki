@@ -7,6 +7,7 @@
  * https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html#mounting-fs-mount-helper-ec2    
  * https://docs.aws.amazon.com/efs/latest/ug/gs-step-three-connect-to-ec2-instance.html    
  * https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-create-security-groups.html
+ * https://docs.aws.amazon.com/efs/latest/ug/mount-fs-auto-mount-onreboot.html#mount-fs-auto-mount-update-fstab
 
 ### Steps
  1. [Create an EC2 instance](https://docs.aws.amazon.com/efs/latest/ug/gs-step-one-create-ec2-resources.html)
@@ -31,17 +32,28 @@
     ls -l build # Ensure deb package is available
     sudo apt-get -y install ./build/amazon-efs-utils*deb
     ```
+
 5. Mount the EFS filesystem       
     ```
     sudo mkdir /mnt/efs
     sudo chown -R ubuntu:ubuntu /mnt/efs
     sudo mount -t efs fs-8506984c:/ /mnt/efs/
     ```
-    If the mount is working, unmount it and try with secure tunnel for encryption during transfer
+    If the mount is working, unmount it and try with secure tunnel for encryption during transit
     ```
     sudo umount /mnt/efs
     sudo mount -t efs -o tls fs-8506984c:/ /mnt/efs/
     ```
+
+6. Update fstab to mount EFS automatically
+    Open the file /etc/fstab file in an editor
+    ```
+    sudo vim /etc/fstab
+    ```
+    Add the following line to the /etc/fstab file
+    > fs-8506984c:/ /mnt/efs efs tls,_netdev 0 0
+
+    Save the changes to the file.
 
 ## To unmount EFS
 ### Reference
