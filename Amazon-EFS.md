@@ -37,6 +37,11 @@
     sudo chown -R ubuntu:ubuntu /mnt/efs
     sudo mount -t efs fs-8506984c:/ /mnt/efs/
     ```
+    If the mount is working, unmount it and try with secure tunnel for encryption during transfer
+    ```
+    sudo umount /mnt/efs
+    sudo mount -t efs -o tls fs-8506984c:/ /mnt/efs/
+    ```
 
 ## To unmount EFS
 ### Reference
