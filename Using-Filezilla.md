@@ -4,7 +4,7 @@
 
 ### Add a new site in site manager
 
-1. Click on Site manager in File menu <br> [<img src="https://user-images.githubusercontent.com/305777/43722531-5e80632a-998d-11e8-9513-fd9dfba02e2d.png" alt="Site manager in file menu" height="200">](https://user-images.githubusercontent.com/305777/43722531-5e80632a-998d-11e8-9513-fd9dfba02e2d.png)
+1. Click on Site manager in File menu <br> <a href="https://user-images.githubusercontent.com/305777/43722531-5e80632a-998d-11e8-9513-fd9dfba02e2d.png" target="_blank"><img src="https://user-images.githubusercontent.com/305777/43722531-5e80632a-998d-11e8-9513-fd9dfba02e2d.png" alt="Site manager in file menu" height="200"></a>
 
 2. Click on New site in the site manager dialog box <br> [<img src="https://user-images.githubusercontent.com/305777/43722532-60424340-998d-11e8-8dc1-2e24dd710bd2.png" alt="New site" height="200">](https://user-images.githubusercontent.com/305777/43722532-60424340-998d-11e8-8dc1-2e24dd710bd2.png)
 
