@@ -33,11 +33,11 @@
 
 1. Click on Site manager in File menu
 
-2. If you have multiple sites, select the Hull city of culture AWS EFS from the sites
+2. If you have multiple sites, select the _Hull city of culture AWS EFS_ site from the sites
 
 3. Click on connect in the site manager dialog box <br/> [<img src="https://user-images.githubusercontent.com/305777/43722558-6d15f030-998d-11e8-99df-9c04cbb26651.png" height="100">](https://user-images.githubusercontent.com/305777/43722558-6d15f030-998d-11e8-99df-9c04cbb26651.png)
 
-4. You may have to tick 'Accept the host' and click on OK <br/> [<img src="https://user-images.githubusercontent.com/305777/43722560-6e176496-998d-11e8-9b91-a239988a32d7.png" height="100">](https://user-images.githubusercontent.com/305777/43722560-6e176496-998d-11e8-9b91-a239988a32d7.png)
+4. You may have to tick 'Accept the host' and click on OK in the warning dialog box <br/> [<img src="https://user-images.githubusercontent.com/305777/43722560-6e176496-998d-11e8-9b91-a239988a32d7.png" height="100">](https://user-images.githubusercontent.com/305777/43722560-6e176496-998d-11e8-9b91-a239988a32d7.png)
 
 5. Once successful, you should see the successful message on top and the remote directories on the left window <br/> [<img src="https://user-images.githubusercontent.com/305777/43722564-70ddd20a-998d-11e8-93d6-25704b9682d5.png" height="100">](https://user-images.githubusercontent.com/305777/43722564-70ddd20a-998d-11e8-93d6-25704b9682d5.png)
 
