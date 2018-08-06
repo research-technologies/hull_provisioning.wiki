@@ -20,7 +20,8 @@
     > EC2 security groups: _launch-wizard-1, default_    
     > EFS security groups: All the mount targets belong to the security group _sg-6567441f - default_
 
-4. Install the amazon-efs-utils package, which has the Amazon EFS mount helper    
+4. Install the amazon-efs-utils package, which has the Amazon EFS mount helper in the EC2 instance <br/>
+    a. Install on Ubuntu    
     ```
     cd ~
     git clone https://github.com/aws/efs-utils
@@ -31,6 +32,22 @@
     ./build-deb.sh
     ls -l build # Ensure deb package is available
     sudo apt-get -y install ./build/amazon-efs-utils*deb
+    ```
+    b. Install on Centos 7 or greater
+    ```
+    sudo yum install -y amazon-efs-utils
+    ```
+    Upgrade Stunnel on Centos 
+    ```
+    sudo yum install -y gcc openssl-devel tcp_wrappers-devel
+    curl -o stunnel-5.48.tar.gz https://www.stunnel.org/downloads/stunnel-5.48.tar.gz
+    tar xvfz stunnel-5.48.tar.gz
+    cd stunnel-5.48/
+    sudo ./configure
+    sudo make
+    sudo rm /bin/stunnel
+    sudo make install
+    sudo ln -s /usr/local/bin/stunnel /bin/stunnel
     ```
 
 5. Mount the EFS filesystem       
