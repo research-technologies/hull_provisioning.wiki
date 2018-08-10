@@ -23,7 +23,7 @@
     To select the key file, browse to the file. You may have to select all files in the browse dialog box to see this file <br/>[<img src="https://user-images.githubusercontent.com/305777/43722546-67a02a9e-998d-11e8-8231-16711ed7c45a.png" height="100">](https://user-images.githubusercontent.com/305777/43722546-67a02a9e-998d-11e8-8231-16711ed7c45a.png)<br/> [<img rc="https://user-images.githubusercontent.com/305777/43722549-6908492a-998d-11e8-8747-bc69b315255c.png" height="100">](https://user-images.githubusercontent.com/305777/43722549-6908492a-998d-11e8-8747-bc69b315255c.png) <br><br/>
     _Advanced tab_
     ```
-    Default remote directory: /data/efs
+    Default remote directory: /mnt/efs
     ```
     [<img src="https://user-images.githubusercontent.com/305777/43722553-6aec5772-998d-11e8-8db3-c031e496dbee.png" height="100">](https://user-images.githubusercontent.com/305777/43722553-6aec5772-998d-11e8-8db3-c031e496dbee.png) <br/> _Note_: We are connecting to an EC2 instance called hullsync centos 
 
